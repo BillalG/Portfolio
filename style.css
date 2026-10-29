@@ -1,59 +1,36 @@
-html, body {
-    height: 100%;
+.partie_claire {
+    background: #0a0a0a;
     margin: 0;
 }
 
-.milieu_de_page {
-    display: flex;
-    justify-content: center;
-    align-items: center; 
-    height: 100vh;           
-    text-align: center;     
-    font-size: 100px;
+ul {
+    list-style-type: none;
+    list-style-type: none;
+    overflow: hidden;
+    background-color: transparent;
 }
 
-
-.navbar {
-  display: flex;
-  gap: 2rem;
-  padding: 12px 32px;
-  position: sticky; top: 12px;
-  background-color: #eb8108;
-  border-radius: 100px;
-  width: fit-content;
-  margin: 20px auto;
+ul li {
+  float: left;
 }
 
-
-.navbar a {
-  color: white;
+ul li a {
+  display: block;
+  color: grey;
+  text-align: center;
+  padding: 14px 16px;
   text-decoration: none;
-  font-size : 24px;
+  font-size: 23px;
 }
 
-body {
-  background-color: #FAF6F0;
+main{
+    color: grey;
 }
 
-.rectangles {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  margin: 100px 0;
+main h1{
+    font-size: 120px;
+    display: flex;
+    padding-left: 80PX;
 }
 
-.rectangle {
-  border-radius: 16px;
-  background-color: #eb8108;
-}
 
-.rectangle_haut{
-  width: 300px;
-  height: 600px;
-}
-
-.rectangle_bas{
-  width: 500px;
-  height: 200px;
-}
