@@ -9,7 +9,7 @@
 <body>
     <div class = "partie_claire">
         <header>
-            <nav>
+            <nav class ="nav_bar">
                 <ul>
                 <li><a href="#Propos">A Propos de moi</a></li>
                 <li><a href="#Projet">Projet</a></li>
@@ -19,15 +19,54 @@
         </header>
 
         <main>
-            <section>
+            <section class = "parent">
                 <h1>Billal </br> Ghlilech</h1>
-                <p></p>
+                <p class = "moi">Lorem ipsum dolor sit amet.</p>
+            </section>
+
+            <section class = "boutons">
+                <a href="assets/CV Billal Ghlilech.pdf" class="bouton" download>Télécharger mon CV</a>
+                <a href="#Contact" class="bouton bouton-contour">Me contacter</a>
             </section>
         </main>
+    </div>
+
+    <div class = "partie_sombre">
+        <section class = "partie2 apparition" id="Projet">
+            <p>Mes projets</p>
+        </section>
+
+
+        <div class="carrousel apparition">
+            <button class="fleche fleche-gauche" aria-label="Projet précédent">‹</button>
+
+            <div class="projets">
+                <article class="carte">Projet 1</article>
+                <article class="carte">Projet 2</article>
+                <article class="carte">Projet 3</article>
+                <article class="carte">Projet 4</article>
+            </div>
+
+            <button class="fleche fleche-droite" aria-label="Projet suivant">›</button>
+        </div>
+    </div>
+
+    <div class = "partie_claire">
+        <section class = "partie3 apparition" id="Formation">
+            <p>Ma Formation</p>
+        </section>
+    </div>
+
+    <div class = "partie_sombre">
+        <section class = "partie4_apparition" id="Outils & Langage">
+            <p>Outils & Langage</p>
+        </section>
     </div>
 
     <footer>
       <p>&copy; 2026 - Tous droits réservés</p>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

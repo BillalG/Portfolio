@@ -1,6 +1,48 @@
+body {
+    margin: 0;
+}
+
 .partie_claire {
     background: #0a0a0a;
     margin: 0;
+    display: flow-root;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header{
+    position: sticky;
+    top: 0;               
+    z-index: 100;         
+    background: #0a0a0a;
+}
+
+.partie_sombre {
+    /* dégradé en haut pour fondre la partie claire dans la partie sombre */
+    background: linear-gradient(to bottom, #0a0a0a, #000000 300px);
+    margin: 0;
+    display: flow-root;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+/* une partie claire qui suit une partie sombre : même dégradé, mais dans l'autre sens.
+   Comme ça tu peux alterner claire / sombre / claire... autant que tu veux */
+.partie_sombre + .partie_claire {
+    background: linear-gradient(to bottom, #000000, #0a0a0a 300px);
+}
+
+.parent{
+    display: flex;
+    align-items: center;    /* centrés verticalement l'un par rapport à l'autre */
+    justify-content: space-between; /* h1 à gauche, p à droite */
+    gap: 40px;
+}
+
+.moi{
+    font-size: 60px;
+    padding-right: 80PX;
 }
 
 ul {
@@ -21,10 +63,23 @@ ul li a {
   padding: 14px 16px;
   text-decoration: none;
   font-size: 23px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+ul li a:hover{
+    color: white;
+    transform: translateY(-2px);
 }
 
 main{
     color: grey;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* --sortie va de 0 à 1 quand on scrolle (calculé dans script.js) */
+    opacity: calc(1 - var(--sortie, 0));
+    transform: translateY(calc(var(--sortie, 0) * -100px)) scale(calc(1 - var(--sortie, 0) * 0.05));
 }
 
 main h1{
@@ -33,4 +88,98 @@ main h1{
     padding-left: 80PX;
 }
 
+.bouton {
+    display: inline-block;
+    padding: 14px 28px;
+    background: transparent;
+    color: grey;
+    text-decoration: none;
+    font-size: 18px;
+    border: 2px solid grey;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s, transform 0.2s, border 0.2s;
+}
 
+.boutons {
+    padding-left: 80px;
+}
+
+.bouton:hover {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.partie2{
+    color :grey;
+    font-size: 80PX;
+    text-align: center;
+}
+
+/* calculés dans script.js :
+   --p va de 0 (élément encore en bas de l'écran) à 1 (bien visible)
+   --s va de 0 (encore à l'écran) à 1 (parti en haut de l'écran) */
+.apparition {
+    opacity: calc(var(--p, 0) * (1 - var(--s, 0)));
+    /* remonte en arrivant, puis continue de monter en partant */
+    transform: translateY(calc((1 - var(--p, 0)) * 120px - var(--s, 0) * 100px));
+}
+
+.carrousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;       /* centre le carrousel */
+    gap: 16px;
+    padding: 0 40px;
+}
+
+.projets {
+    display: flex;
+    gap: 24px;
+    max-width: 948px;              /* 3 cartes visibles : 3 × 300px + 2 × 24px */
+    overflow-x: auto;              /* scroll horizontal */
+    scroll-behavior: smooth;       /* défilement fluide */
+    scroll-snap-type: x mandatory; /* s'arrête pile sur une carte */
+    scrollbar-width: none;         /* cache la barre (Firefox) */
+}
+
+.projets::-webkit-scrollbar {
+    display: none;                 /* cache la barre (Chrome, Edge, Safari) */
+}
+
+.carte {
+    flex: 0 0 300px;               /* largeur fixe, ne rétrécit pas */
+    box-sizing: border-box;        /* le padding est compris dans les 300px */
+    height: 350px;
+    scroll-snap-align: start;
+    background: #1a1a1a;
+    color: grey;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.fleche {
+    background: none;
+    border: none;
+    color: grey;
+    font-size: 60px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.fleche:hover {
+    color: white;
+}
+
+.partie3{
+    font-size: 80px;
+    text-align: center;
+    color :grey;
+}
+
+.partie4_apparition{
+    font-size: 80px;
+    padding-left: 80px;
+    color :grey;
+}
