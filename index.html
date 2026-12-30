@@ -2,71 +2,173 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>Portfolio Billal Ghlilech</title>
-    <link href="style.css"rel="stylesheet">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Billal Ghlilech, étudiant en BUT Informatique</title>
+    <meta name="description" content="Portfolio de Billal Ghlilech, étudiant en BUT Informatique à Valence, à la recherche d'un stage en développement web ou bases de données.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath d='M9 6h8a5 5 0 0 1 3 9a6 6 0 0 1-3 11H9z' fill='%23fff'/%3E%3C/svg%3E">
+    <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class = "partie_claire">
-        <header>
-            <nav class ="nav_bar">
-                <ul>
-                <li><a href="#Propos">A Propos de moi</a></li>
-                <li><a href="#Projet">Projet</a></li>
+    <a class="evitement" href="#Projets">Aller aux projets</a>
+
+    <header>
+        <a class="logo" href="#Accueil" aria-label="BG, retour en haut de la page">BG</a>
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="#Projets">Projets</a></li>
+                <li><a href="#Outils">Outils</a></li>
+                <li><a href="#Parcours">Parcours</a></li>
                 <li><a href="#Contact">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
+            </ul>
+        </nav>
+    </header>
 
-        <main>
-            <section class = "parent">
-                <h1>Billal </br> Ghlilech</h1>
-                <p class = "moi">Lorem ipsum dolor sit amet.</p>
-            </section>
-
-            <section class = "boutons">
-                <a href="assets/CV Billal Ghlilech.pdf" class="bouton" download>Télécharger mon CV</a>
-                <a href="#Contact" class="bouton bouton-contour">Me contacter</a>
-            </section>
-        </main>
-    </div>
-
-    <div class = "partie_sombre">
-        <section class = "partie2 apparition" id="Projet">
-            <p>Mes projets</p>
-        </section>
-
-
-        <div class="carrousel apparition">
-            <button class="fleche fleche-gauche" aria-label="Projet précédent">‹</button>
-
-            <div class="projets">
-                <article class="carte">Projet 1</article>
-                <article class="carte">Projet 2</article>
-                <article class="carte">Projet 3</article>
-                <article class="carte">Projet 4</article>
+    <main>
+        <!-- ========== ACCUEIL ========== -->
+        <section class="accueil" id="Accueil">
+            <div class="avatar">
+                <img src="assets/avatar-face.webp" alt="Avatar 3D de Billal Ghlilech" width="1024" height="1024">
+                <canvas aria-hidden="true"></canvas>
             </div>
 
-            <button class="fleche fleche-droite" aria-label="Projet suivant">›</button>
-        </div>
-    </div>
+            <h1>Billal Ghlilech</h1>
 
-    <div class = "partie_claire">
-        <section class = "partie3 apparition" id="Formation">
-            <p>Ma Formation</p>
+            <div class="presentation">
+                <p>
+                    Étudiant en BUT Informatique à Valence, je cherche un stage de 11 à 12 semaines
+                    à partir du 29 mars 2027, en développement web ou en bases de données.
+                </p>
+                <div class="boutons">
+                    <a class="bouton bouton-plein" href="assets/CV_Billal_Ghlilech.pdf" download>Télécharger mon CV</a>
+                    <a class="bouton" href="#Contact">Me contacter</a>
+                </div>
+            </div>
         </section>
-    </div>
 
-    <div class = "partie_sombre">
-        <section class = "partie4_apparition" id="Outils & Langage">
-            <p>Outils & Langage</p>
+        <!-- ========== PROJETS ========== -->
+        <section class="projets" id="Projets">
+            <h2>Mes projets</h2>
+
+            <article class="projet">
+                <!-- L'objet 3D : une planche de 24 vues, script.js choisit laquelle montrer -->
+                <div class="objet objet-labo" role="img" aria-label="Porte-tubes de laboratoire en 3D"></div>
+                <div class="projet-texte">
+                    <h3>Application de laboratoire</h3>
+                    <p class="projet-cadre">Projet d'équipe à 5, en cours. Je suis chef de projet.</p>
+                    <p>
+                        Une application web pour un laboratoire d'analyses médicales : elle suit une ordonnance
+                        de son enregistrement jusqu'à la clôture du dossier.
+                    </p>
+                    <p>
+                        J'ai développé la gestion des types de prélèvement et travaillé sur l'enregistrement
+                        des ordonnances : tables, recherche du patient et du demandeur, choix des analyses.
+                    </p>
+                    <p class="projet-technos">PHP, Symfony, PostgreSQL, JavaScript, GitLab, Scrum</p>
+                </div>
+            </article>
+
+            <article class="projet projet-inverse">
+                <div class="objet objet-serveur" role="img" aria-label="Serveur informatique en 3D"></div>
+                <div class="projet-texte">
+                    <h3>Serveur web Debian</h3>
+                    <p class="projet-cadre">Projet en binôme, première année.</p>
+                    <p>
+                        Un serveur de développement partagé, sans interface graphique. Chaque développeur y a
+                        son espace web et sa propre base de données, isolée de celle des autres.
+                    </p>
+                    <p>
+                        Des scripts Bash créent les utilisateurs et leurs bases. Les fichiers sont partagés
+                        en NFS et l'administration passe par SSH.
+                    </p>
+                    <p class="projet-technos">Debian, Bash, Apache, PHP, MariaDB, NFS, SSH</p>
+                    <a class="lien" href="https://github.com/BillalG/SA-S2.03-Configurer-un-service-sur-une-machine-en-reseau">Voir le dépôt GitHub</a>
+                </div>
+            </article>
+
+            <article class="projet">
+                <div class="objet objet-site" role="img" aria-label="Ordinateur portable en 3D affichant ce site"></div>
+                <div class="projet-texte">
+                    <h3>Ce portfolio</h3>
+                    <p class="projet-cadre">Projet personnel.</p>
+                    <p>
+                        Un site sans framework. L'avatar est animé en WebGL à partir d'images et de cartes de relief,
+                        et les objets 3D sont rendus sous Blender puis tournent avec le défilement de la page.
+                    </p>
+                    <p class="projet-technos">HTML, CSS, JavaScript, WebGL, Blender</p>
+                </div>
+            </article>
         </section>
-    </div>
+
+        <!-- ========== OUTILS ========== -->
+        <section class="outils" id="Outils">
+            <h2>Outils et langages</h2>
+            <dl>
+                <div>
+                    <dt>Langages</dt>
+                    <dd>Java, PHP, SQL, JavaScript, HTML, CSS, Python, C, Bash</dd>
+                </div>
+                <div>
+                    <dt>Bases de données</dt>
+                    <dd>PostgreSQL, PL/pgSQL</dd>
+                </div>
+                <div>
+                    <dt>Frameworks</dt>
+                    <dd>Symfony, JavaFX, Swing, JUnit</dd>
+                </div>
+                <div>
+                    <dt>Logiciels</dt>
+                    <dd>Git, GitLab, JetBrains, VS Code, DBeaver, Modelio, Looping</dd>
+                </div>
+                <div>
+                    <dt>Méthodes</dt>
+                    <dd>UML, Scrum</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- ========== PARCOURS ========== -->
+        <section class="parcours" id="Parcours">
+            <h2>Mon parcours</h2>
+            <ol>
+                <li>
+                    <h3>BUT Informatique, 2e année</h3>
+                    <p class="parcours-date">Depuis 2025</p>
+                    <p>IUT de Valence, parcours Réalisation d'applications : conception, développement, validation.</p>
+                </li>
+                <li>
+                    <h3>Bac STI2D, mention bien</h3>
+                    <p class="parcours-date">2025</p>
+                    <p>Lycée Les Catalins à Montélimar, option Énergie et Environnement.</p>
+                </li>
+            </ol>
+            <p class="parcours-note">
+                En dehors du code : boxe anglaise et escrime en compétition, et de la musculation.
+            </p>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section class="contact" id="Contact">
+            <img src="assets/avatar-contact.webp" alt="" width="760" height="760" loading="lazy">
+            <div>
+                <h2>Un stage à proposer&nbsp;?</h2>
+                <p>Je suis disponible à partir du 29 mars 2027. Le plus simple est de m'écrire.</p>
+                <a class="mail" href="mailto:ghlilechbillal@gmail.com">ghlilechbillal@gmail.com</a>
+                <ul>
+                    <li><a class="lien" href="https://www.linkedin.com/in/billal-ghlilech/">LinkedIn</a></li>
+                    <li><a class="lien" href="https://github.com/BillalG">GitHub</a></li>
+                    <li><a class="lien" href="assets/CV_Billal_Ghlilech.pdf" download>CV en PDF</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
 
     <footer>
-      <p>&copy; 2026 - Tous droits réservés</p>
+        <p>&copy; 2026 Billal Ghlilech</p>
     </footer>
 
     <script src="script.js"></script>
+    <script src="avatar.js"></script>
 </body>
 </html>
