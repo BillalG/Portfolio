@@ -483,3 +483,55 @@ footer {
         transition: none !important;
     }
 }
+
+/* ========== PAGE D'UN PROJET (projet-labo.html) ========== */
+.page-projet {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding-top: clamp(32px, 6vh, 64px);
+}
+
+.page-projet h2 {
+    margin-top: 24px;
+}
+
+.intro {
+    display: grid;
+    gap: 16px;
+    max-width: 68ch;
+    margin-top: 28px;
+}
+
+/* une capture par ligne, en grand, avec son explication dessous */
+.captures {
+    display: grid;
+    gap: clamp(56px, 11vh, 110px);
+    margin-top: clamp(48px, 9vh, 90px);
+}
+
+.captures figure {
+    margin: 0;
+}
+
+.captures img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.captures figcaption {
+    display: grid;
+    gap: 12px;
+    max-width: 68ch;
+    margin-top: 24px;
+}
+
+.captures h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+}
+
+.note {
+    margin-top: 64px;
+    color: var(--gris);
+}
